@@ -44,6 +44,7 @@ async function book(page, doctor, reason) {
 test('a wrong password shows an error', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Clinic Appointments');
+  await expect.poll(() => page.locator('img').first().evaluate((logo) => logo.naturalWidth)).toBeGreaterThan(0);
   await page.getByLabel('Email').fill('nobody@test.example');
   await page.getByLabel('Password').fill('not-the-password');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
