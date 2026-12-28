@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
-const DEMO = process.env.DEMO_PASSWORD || 'local-demo-only';
-const ADMIN = process.env.ADMIN_PASSWORD || 'local-admin-only';
+const DEMO = process.env.DEMO_PASSWORD;
+const ADMIN = process.env.ADMIN_PASSWORD;
 const PATIENT_PASSWORD = `patient-${Date.now()}`;
 
 async function signIn(page, email, password) {
