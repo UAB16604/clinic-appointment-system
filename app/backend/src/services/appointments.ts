@@ -18,6 +18,7 @@ export interface Appointment {
 }
 
 const TAKEN: Record<string, string> = {
+  one_booking_per_doctor_slot: 'Someone has just booked this time. Please choose another.',
   one_booking_per_patient_slot: 'You already have an appointment at this time.',
 };
 
