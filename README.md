@@ -38,7 +38,8 @@ cp .env.example .env   # then change the passwords
 docker compose up --build
 ```
 
-Open <http://localhost:8080>. Without Docker, the API can use a database inside Node 24:
+Open <http://localhost:8080>. Without Docker, the API can use a database inside Node 24. It shows
+the passwords to sign in with when it starts:
 
 ```bash
 cd app/backend && npm ci && npm run dev      # terminal 1
