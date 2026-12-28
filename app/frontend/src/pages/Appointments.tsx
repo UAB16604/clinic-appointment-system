@@ -73,7 +73,7 @@ function Visit({ visit, role, onChange }: Readonly<{ visit: Appointment; role: R
 
 export function Appointments({ role }: Readonly<{ role: Role }>) {
   const [status, setStatus] = useState<Status>('booked');
-  const { data, error, reload } = useLoad<Appointment[]>(`/appointments?status=${status}`);
+  const { data, error, reload } = useLoad<Appointment[]>('/appointments?status=booked');
   return (
     <>
       <PageTitle title={TITLES[role]} />
