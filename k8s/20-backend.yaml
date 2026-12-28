@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: clinic
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: ecr-creds
+      containers:
+        - name: backend
+          image: REGISTRY/clinic-backend:TAG
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DATABASE_URL
+              value: postgres://clinic:$(DB_PASSWORD)@postgres:5432/clinic
+            # Browsers share cookies between ports, so this copy needs its own name.
+            - name: SESSION_COOKIE
+              value: clinic_k8s
+          envFrom:
+            - secretRef: { name: clinic-secret }
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            timeoutSeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: 3000 }
+            initialDelaySeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 96Mi, ephemeral-storage: 50Mi }
+            limits: { cpu: 500m, memory: 256Mi, ephemeral-storage: 200Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: clinic
+spec:
+  selector: { app: backend }
+  ports:
+    - port: 3000
